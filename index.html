@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Diarra Ben Moriba</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        @keyframes slideInDown {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(0); }
+        }
+        #header{
+            display: flex;
+            justify-content: space-between;
+            background: transparent;
+            backdrop-filter: blur(80px);
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            margin: 30px 50px 0 40px;
+            height: 2%;
+            animation: slideInDown 1.5s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+        #logo{
+            margin-left: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        #logo:hover {
+            transform: rotate(360deg) scale(1.2);
+            box-shadow: 0 0 20px blue;
+            border-radius: 360px;
+        }
+        #PortFolio {
+            color: rgb(131, 140, 147);
+            font-size: 16px;
+            text-shadow: 2px 2px 20px black;
+            padding-right: 30px;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        #PortFolio:hover {
+            transform: scale(1.5);
+            color: blue;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: slideInLeft 1s ease-out 0.5s both;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            animation: slideInRight 1s ease-out 1s both;
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            animation: bounceIn 1s ease-out 1.5s both;
+            cursor: pointer;
+        }
+        .cta-btn:hover {
+            background: #ff5252;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* CV Section */
+        .cv {
+            padding: 100px 0;
+            background: #f8f9fa;
+            text-align: center;
+        }
+        .cv h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        .cv p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        .footer-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .footer-links a:hover {
+            transform: scale(1.2);
+        }
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-links {
+                flex-direction: column;
+                gap: 20px;
+            }
+            #header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête avec logo et titre -->
+    <header id="header">
+        <img id="logo" src="mon logo (1).png" alt="logo" width="50" height="50">
+        <p id="PortFolio">PortFolio</p>
+        <nav>
+            <a href="about.html">about</a>
+            <a href="projects.html">Projets</a>
+            <a href="contact.html">Contact-moi</a>
+        </nav>
+    </header>
+    <!-- Vidéo d'arrière-plan -->
+    <video class="background-video" autoplay muted loop>
+        <source src="video Robot.mp4" type="video/mp4">
+        Votre navigateur ne prend pas en charge ce format vidéo.
+    </video>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Bonjour, je suis Diarra Ben Moriba</h1>
+                <p>Étudiant en Développement Web</p>
+                <a href="projects.html" class="cta-btn">Voir mes projets</a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- CV Section -->
+    <section class="cv">
+        <div class="container">
+            <h2 class="fade-in">Mon CV</h2>
+            <p class="fade-in">Découvrez mon parcours professionnel et mes compétences.</p>
+            <a href="cv.html" class="cta-btn" target="_blank">Voir mon CV</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="mailto:diarrabenm@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/feed/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="tel:0767291179"><i class="fas fa-phone"></i></a>
+                <a href="#top"><i class="fas fa-arrow-up"></i></a>
+            </div>
+            <p>&copy; 2023 Diarra Ben Moriba. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+
+
+        // Back to top
+        document.querySelector('.fa-arrow-up').parentElement.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Projets - Diarra Ben Moriba</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .back-btn:hover {
+            background-color: #0056b3;
+        }
+        /* Projects Section */
+        .projects {
+            padding: 100px 0 50px;
+            background: white;
+        }
+        .projects h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .project-card h3 {
+            padding: 20px;
+            font-size: 1.2rem;
+        }
+        .project-card a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .projects h2 {
+                font-size: 2rem;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button onclick="window.location.href='index.html'" class="back-btn">Retour à l'accueil</button>
+
+    <!-- Projects Section -->
+    <section class="projects">
+        <div class="container">
+            <h2 class="fade-in">Mes Projets</h2>
+            <div class="projects-grid">
+                <a href="projet4IA.html" class="project-card fade-in">
+                    <img src="mon logo (1).png" alt="Projet IA">
+                    <h3>Projet IA - Génération d'images avec DeepAI</h3>
+                </a>
+                <a href="projet2rpg.html" class="project-card fade-in">
+                    <img src="mon logo (1).png" alt="Projet RPG">
+                    <h3>Projet RPG - Jeu d'exploration et combat (Python)</h3>
+                </a>
+                <a href="projet3SCRABBLE.html" class="project-card fade-in">
+                    <img src="mon logo (1).png" alt="Projet Scrabble">
+                    <h3>Projet Scrabble - Jeu de mots mélangés</h3>
+                </a>
+                <a href="projet1generateur.html" class="project-card fade-in">
+                    <img src="mon logo (1).png" alt="Générateur de nombres premiers">
+                    <h3>Générateur de nombres premiers (React)</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="mailto:diarrabenm@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/feed/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="tel:0767291179"><i class="fas fa-phone"></i></a>
+                <a href="#top"><i class="fas fa-arrow-up"></i></a>
+            </div>
+            <p>&copy; 2023 Diarra Ben Moriba. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Back to top
+        document.querySelector('.fa-arrow-up').parentElement.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
